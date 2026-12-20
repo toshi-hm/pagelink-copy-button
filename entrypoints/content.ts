@@ -22,7 +22,8 @@ function isContentMessage(value: unknown): value is ContentMessage {
   const candidate = value as Record<string, unknown>;
   return (
     candidate.type === 'copy-current' ||
-    (candidate.type === 'set-visible' && typeof candidate.visible === 'boolean') ||
+    (candidate.type === 'set-visible' &&
+      typeof candidate.visible === 'boolean') ||
     candidate.type === 'reset-position'
   );
 }
@@ -38,7 +39,10 @@ export default defineContentScript({
     let suppressNextClick = false;
     let statusTimer: number | undefined;
 
-    const viewport = () => ({ width: window.innerWidth, height: window.innerHeight });
+    const viewport = () => ({
+      width: window.innerWidth,
+      height: window.innerHeight,
+    });
 
     const persistSettings = () => {
       void saveSettings(settings).catch((error: unknown) => {
@@ -69,7 +73,9 @@ export default defineContentScript({
           : '<span class="icon" aria-hidden="true">↗</span><span class="sr-only">ページリンクをコピー</span>';
       button.setAttribute(
         'aria-label',
-        state === 'success' ? 'ページリンクをコピーしました' : 'ページリンクをコピー',
+        state === 'success'
+          ? 'ページリンクをコピーしました'
+          : 'ページリンクをコピー',
       );
     };
 
@@ -79,7 +85,10 @@ export default defineContentScript({
       }
 
       applyStatus(state);
-      statusTimer = window.setTimeout(() => applyStatus('idle'), SUCCESS_DURATION);
+      statusTimer = window.setTimeout(
+        () => applyStatus('idle'),
+        SUCCESS_DURATION,
+      );
     };
 
     const copyCurrentPage = async () => {
@@ -108,7 +117,8 @@ export default defineContentScript({
       host = document.createElement('div');
       host.id = UI_ID;
       host.setAttribute('data-page-link-copy-button', 'true');
-      host.style.cssText = 'position:fixed;z-index:2147483647;width:56px;height:56px;';
+      host.style.cssText =
+        'position:fixed;z-index:2147483647;width:56px;height:56px;';
 
       const shadow = host.attachShadow({ mode: 'open' });
       shadow.innerHTML = `<style>
@@ -131,7 +141,8 @@ export default defineContentScript({
         </button>
       </div>`;
 
-      button = shadow.querySelector<HTMLButtonElement>('.copy-button') ?? undefined;
+      button =
+        shadow.querySelector<HTMLButtonElement>('.copy-button') ?? undefined;
 
       if (!button) {
         removeUi();

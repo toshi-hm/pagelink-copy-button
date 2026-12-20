@@ -17,7 +17,10 @@ export function clampPosition(
   };
 }
 
-export function getDefaultPosition(viewport: { width: number; height: number }): Position {
+export function getDefaultPosition(viewport: {
+  width: number;
+  height: number;
+}): Position {
   return clampPosition(
     {
       x: viewport.width - BUTTON_SIZE - VIEWPORT_INSET,

@@ -31,7 +31,10 @@ async function sendToTab(tabId: number, message: unknown) {
   try {
     await browser.tabs.sendMessage(tabId, message);
   } catch (error: unknown) {
-    console.debug('[PageLink Copy Button] Context menu target is unavailable', error);
+    console.debug(
+      '[PageLink Copy Button] Context menu target is unavailable',
+      error,
+    );
   }
 }
 
