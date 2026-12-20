@@ -1,0 +1,10 @@
+[lint]
+ignorePatterns = ["extension/**"]
+typeAware = false
+
+[lint.categories]
+correctness = "error"
+
+[fmt]
+singleQuote = true
+ignorePatterns = [".output/**", ".wxt/**", "extension/**"]

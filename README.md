@@ -123,7 +123,7 @@ ZIPで取得した場合は、GitHubから最新のZIPをダウンロードし�
 - Bun
 - TypeScript
 - WXT
-- Oxlint / Oxfmt
+- `bun lint` / `bun fmt`
 - markdownlint-cli2
 
 ## 開発コマンド

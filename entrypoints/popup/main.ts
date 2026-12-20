@@ -1,7 +1,8 @@
 import { loadSettings, saveSettings } from '../../src/storage';
 
 const visibleInput = document.querySelector<HTMLInputElement>('#visible');
-const resetButton = document.querySelector<HTMLButtonElement>('#reset-position');
+const resetButton =
+  document.querySelector<HTMLButtonElement>('#reset-position');
 const status = document.querySelector<HTMLParagraphElement>('#status');
 
 function setStatus(message: string) {
@@ -24,7 +25,10 @@ async function sendToActiveTab(message: unknown) {
   try {
     await browser.tabs.sendMessage(tabId, message);
   } catch (error: unknown) {
-    console.debug('[PageLink Copy Button] Active tab does not accept messages', error);
+    console.debug(
+      '[PageLink Copy Button] Active tab does not accept messages',
+      error,
+    );
   }
 }
 

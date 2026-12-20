@@ -5,7 +5,7 @@
 ## 実装済み
 
 - [x] Bun + TypeScript + WXT の初期設定
-- [x] Oxlint、Oxfmt、Markdown lint、GitHub Actions の品質ゲート
+- [x] `bun lint`、`bun fmt`、Markdown lint、GitHub Actions の品質ゲート
 - [x] Codex 用 `AGENTS.md`、`.agents/skills/`、`.codex/config.toml`
 - [x] 基本設計と検証方針
 
