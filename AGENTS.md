@@ -17,16 +17,16 @@
 - `bun install`: 依存関係をインストール
 - `bun run dev`: Chrome 向け開発モード
 - `bun run build`: Chrome 向け本番ビルド
-- `bun run format`: Oxfmt で整形
-- `bun run format:check`: Oxfmt の差分検査
-- `bun run lint`: Oxlint の検査
+- `bun run format`: `bun fmt` で整形
+- `bun run format:check`: `bun fmt --check` で差分検査
+- `bun run lint`: `bun lint` で検査
 - `bun run lint:markdown`: Markdown の検査
 - `bun run typecheck`: TypeScript の型検査
 - `bun run check`: 上記の品質ゲートとビルド
 
 ## 実装規約
 
-2 スペース、シングルクォート、セミコロンありを基本とし、整形は Oxfmt に委ねます。ブラウザ API は WXT の型と `browser` API を利用し、`any` は使用しません。ページ上に表示する UI は content script、拡張機能設定や権限は WXT の設定に分離します。
+2 スペース、シングルクォート、セミコロンありを基本とし、整形は `bun fmt` に委ねます。ブラウザ API は WXT の型と `browser` API を利用し、`any` は使用しません。ページ上に表示する UI は content script、拡張機能設定や権限は WXT の設定に分離します。
 
 ## 変更手順
 
